@@ -7,22 +7,22 @@ Windows server creation is more complex than linux due to windows image defaults
 
 * Issue: Winrm isn't enabled by default
 
-Workaround: --customization-sript with winrm config and firewall opening, requires two boots 
+Workaround: ```--customization-sript``` with winrm config and firewall opening, requires two boots 
 
 * Issue: Internal DNS doesn't resolve internet addresses even when assigned network is internet routable
 
-Workaround: --customization-script netsh interface ipv4 add dnsserver
+Workaround: ```--customization-script`` w/ ```netsh interface ipv4 add dnsserver```
 
 * Issue: Password is required to be changed manually via the rdesktop console
 
-Workaround: --customization-script to set password not expire and another to set the password manually, requires two boots
+Workaround: ```--customization-script``` to set password not expire and another to set the password manually, requires two boots
 
 
 ## API requests that do not function:
 
 * Issue: Setting passwords, Requesting non-expiration of password, and Auto-generation of password
 
-Workaround; --winrm-password MUST be passed in addition to the --customization-script that sets the password manually
+Workaround; ```--winrm-password``` _MUST be passed_ in addition to the ```--customization-script``` that sets the password manually
 
 Customization script with most of the work arounds:
 [install-winrm-vcair-example.bat](https://github.com/vulk/knife-vcair/blob/server-create/install-winrm-vcair-example.bat)
